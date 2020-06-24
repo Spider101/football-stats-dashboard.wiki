@@ -10,7 +10,7 @@ The static version of the dashboard static MVP should include the following -
   * rating stars to represent happiness/morale
 
 * Player Hub - Unified view of player-related data. This includes historical in-game player attribute tracking, match stats for the current and previous seasons (filterable by competition), player happiness charts, role-specific attribute highlighting, and role-based player attribute comparison functionality. This view will have the following components/building blocks -
-  * Table for player attributes, for match stats
+  * Table for player attributes and for match stats
   * Line chart for player growth (attributes) and for overall player rating for the current season
   * Diverging bar chart for attribute-wise player comparison
   * Polar plot for attribute group player comparison
