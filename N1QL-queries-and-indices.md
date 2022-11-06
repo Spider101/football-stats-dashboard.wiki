@@ -6,7 +6,7 @@ This file documents the N1QL queries being used in the application and the indic
 ### To fetch auth token data for a given user
 
 #### Query
-```
+```sql
 SELECT authToken.*
 FROM `dashboard-data` AS authToken
 WHERE authToken.type = 'AuthToken'
@@ -14,7 +14,7 @@ WHERE authToken.type = 'AuthToken'
 ```
 
 ### Index
-```
+```sql
 CREATE INDEX `IDX_userId` ON `dashboard-data`(`userId`)
 ```
 
@@ -27,7 +27,7 @@ This index covers the `userId` property on all documents including those of the 
 ### To fetch user data matching given first name, last name and email address
 
 #### Query
-```
+```sql
 SELECT b.*
 FROM `dashboard-data` AS b
 WHERE firstName = <first name>
@@ -36,7 +36,7 @@ WHERE firstName = <first name>
 ```
 
 #### Index
-```
+```sql
 CREATE INDEX `IDX_email` ON `dashboard-data`(`email`)
 ```
 
@@ -47,7 +47,7 @@ Also, only _User_ documents have the `email` property so no need to make it a pa
 ### To fetch user data matching given email address
 
 #### Query
-```
+```sql
 SELECT b.* FROM `%s` AS b WHERE email = <email address>
 ```
 
@@ -63,7 +63,7 @@ See [above](#explanation-1)
 ### To fetch club data for a given user
 
 #### Query
-```
+```sql
 SELECT club.id AS clubId,
        club.name,
        club.logo,
@@ -79,7 +79,7 @@ Same as the index used when fetching auth token data. Since `userId` is covered 
 ### To fetch player and match performance data for players associated with given club id
 
 #### Query
-```
+```sql
 SELECT player.metadata.name,
        player.metadata.country,
        player.id,
@@ -95,7 +95,7 @@ WHERE player.type = 'Player'
 ```
 
 #### Index
-```
+```sql
 CREATE INDEX `IDX_playerId` ON `dashboard-data`(`playerId`) WHERE (`type` = "MatchPerformance")
 ```
 
@@ -108,7 +108,7 @@ This index covers the `playerId` property on documents of type _MatchPerformance
 ### To fetch the userId associated with the player from its corresponding parent club document
 
 #### Query
-```
+```sql
 SELECT club.userId
 FROM `dashboard-data` AS player
     JOIN `dashboard-data` AS club ON player.clubId = club.id
@@ -118,7 +118,8 @@ WHERE club.type = 'Club'
 ```
 
 #### Indices
-```
+
+```sql
 1. CREATE INDEX `IDX_playerClubId` ON `dashboard-data`(`clubId`) WHERE (`type` = "Player")
 2. CREATE INDEX `IDX_clubId` ON `dashboard-data`(`id`) WHERE (`type` = "Club")
 ```
@@ -133,7 +134,7 @@ The latter is mandatory since we need to cover the keys on the RHS on an ANSI jo
 ### To fetch the userId associated with the board objective from its corresponding parent club document
 
 #### Query
-```
+```sql
 SELECT club.userId
 FROM `dashboard-data` AS boardObjective
     JOIN `dashboard-data` AS club ON boardObjective.clubId = club.id
@@ -143,7 +144,7 @@ WHERE club.type = 'Club'
 ```
 
 #### Index
-```
+```sql
 1. CREATE INDEX `IDX_boardObjectiveClubId` ON `dashboard-data`(`clubId`) WHERE (`type` = "BoardObjective")
 2. CREATE INDEX `IDX_clubId` ON `dashboard-data`(`id`) WHERE (`type` = "Club")
 ```
@@ -154,7 +155,7 @@ The second one covers the _id_ property in documents of type _Club_ and is manda
 
 ### To fetch the board objective entries corresponding to a given club id
 #### Query
-```
+```sql
 SELECT boardObjective.*
 FROM `dashboard-data` AS boardObjective
 WHERE boardObjective.type = 'BoardObjective'
