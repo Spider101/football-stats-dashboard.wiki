@@ -52,10 +52,10 @@ SELECT b.* FROM `%s` AS b WHERE email = <email address>
 ```
 
 #### Index
-See above
+See [above](#index-1)
 
 #### Explanation
-See above
+See [above](#explanation-1)
 
 ---
 
